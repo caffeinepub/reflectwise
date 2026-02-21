@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Wellness color palette - Light mode */
+        --background: 0.98 0.01 85;
+        --foreground: 0.25 0.02 145;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 145;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 145;
+        
+        /* Sage green primary */
+        --primary: 0.65 0.15 145;
+        --primary-foreground: 0.98 0.01 85;
+        
+        /* Cream secondary */
+        --secondary: 0.95 0.02 85;
+        --secondary-foreground: 0.35 0.03 145;
+        
+        --muted: 0.95 0.02 85;
+        --muted-foreground: 0.55 0.03 145;
+        --accent: 0.92 0.03 85;
+        --accent-foreground: 0.35 0.03 145;
+        
+        /* Terracotta destructive */
+        --destructive: 0.60 0.18 35;
+        --destructive-foreground: 0.98 0.01 85;
+        
+        --border: 0.90 0.02 85;
+        --input: 0.90 0.02 85;
+        --ring: 0.65 0.15 145;
+        
+        /* Chart colors - wellness themed */
+        --chart-1: 0.65 0.15 145;
+        --chart-2: 0.60 0.18 35;
+        --chart-3: 0.75 0.12 65;
+        --chart-4: 0.70 0.14 180;
+        --chart-5: 0.68 0.16 110;
+        
+        /* Custom wellness colors */
+        --sage: 0.65 0.15 145;
+        --sage-dark: 0.45 0.12 145;
+        --terracotta: 0.60 0.18 35;
+        --cream: 0.95 0.02 85;
+    }
+
+    .dark {
+        --background: 0.20 0.02 145;
+        --foreground: 0.95 0.01 85;
+        --card: 0.25 0.02 145;
+        --card-foreground: 0.95 0.01 85;
+        --popover: 0.25 0.02 145;
+        --popover-foreground: 0.95 0.01 85;
+        
+        --primary: 0.75 0.15 145;
+        --primary-foreground: 0.20 0.02 145;
+        
+        --secondary: 0.30 0.03 145;
+        --secondary-foreground: 0.95 0.01 85;
+        
+        --muted: 0.30 0.03 145;
+        --muted-foreground: 0.70 0.05 145;
+        --accent: 0.35 0.04 145;
+        --accent-foreground: 0.95 0.01 85;
+        
+        --destructive: 0.65 0.20 35;
+        --destructive-foreground: 0.20 0.02 145;
+        
+        --border: 0.35 0.03 145;
+        --input: 0.35 0.03 145;
+        --ring: 0.75 0.15 145;
+        
+        --chart-1: 0.75 0.15 145;
+        --chart-2: 0.65 0.20 35;
+        --chart-3: 0.80 0.14 65;
+        --chart-4: 0.75 0.16 180;
+        --chart-5: 0.73 0.18 110;
+        
+        --sage: 0.75 0.15 145;
+        --sage-dark: 0.85 0.12 145;
+        --terracotta: 0.65 0.20 35;
+        --cream: 0.30 0.03 145;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-sage {
+        color: oklch(var(--sage));
+    }
+    
+    .text-sage-dark {
+        color: oklch(var(--sage-dark));
+    }
+    
+    .text-terracotta {
+        color: oklch(var(--terracotta));
+    }
+    
+    .bg-sage {
+        background-color: oklch(var(--sage));
+    }
+    
+    .bg-sage-dark {
+        background-color: oklch(var(--sage-dark));
+    }
+    
+    .bg-terracotta {
+        background-color: oklch(var(--terracotta));
+    }
+    
+    .bg-cream {
+        background-color: oklch(var(--cream));
+    }
+    
+    .border-sage {
+        border-color: oklch(var(--sage));
+    }
+    
+    .fill-terracotta {
+        fill: oklch(var(--terracotta));
+    }
+}
+
+/* Rich text editor styling */
+.rich-text-editor .ql-container {
+    @apply rounded-b-xl border-border;
+    min-height: 200px;
+    font-family: inherit;
+}
+
+.rich-text-editor .ql-toolbar {
+    @apply rounded-t-xl border-border bg-muted/30;
+}
+
+.rich-text-editor .ql-editor {
+    @apply text-foreground;
+    min-height: 200px;
+}
+
+.rich-text-editor .ql-editor.ql-blank::before {
+    @apply text-muted-foreground;
+    font-style: normal;
+}

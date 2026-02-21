@@ -1,0 +1,271 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-20T10:52:38.882Z",
+  "summary": "The implementation provides foundational infrastructure for authentication, basic data models, and UI components. However, many core requirements are missing or only partially implemented, particularly in sentiment analysis, mood tracking, correlations, notifications, offline sync, and streaks. Several hallucinated features appear that were not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "User sessions persist across page refreshes",
+      "reason": "The useInternetIdentity hook loads identity on mount but there's no evidence of session persistence logic or storage mechanism in the diff",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Users can view and edit their past journal entries",
+      "reason": "No journal listing, viewing, or editing functionality is visible in the diff. Only add entry functionality exists",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Detected emotions are tagged and displayed to the user",
+      "reason": "SentimentDisplay shows sentiment score but no evidence of emotion tagging or displaying multiple detected emotions",
+      "evidence": [
+        "frontend/src/components/Journal/SentimentDisplay.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Keywords are highlighted within the journal entry text",
+      "reason": "No keyword highlighting implementation visible in RichTextEditor or SentimentDisplay components",
+      "evidence": [
+        "frontend/src/components/Journal/RichTextEditor.tsx",
+        "frontend/src/components/Journal/SentimentDisplay.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Users are prompted to complete a mood questionnaire at the end of each day",
+      "reason": "MoodSelector component exists but no questionnaire structure or end-of-day prompting logic is visible",
+      "evidence": [
+        "frontend/src/components/Mood/MoodSelector.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Generate weekly and monthly mood trend reports showing sentiment drift over time with visualizations",
+      "reason": "MoodTrendsChart uses placeholder data with no backend query or aggregation logic for weekly/monthly reports",
+      "evidence": [
+        "frontend/src/components/Mood/MoodTrendsChart.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Users can click on calendar dates to view detailed mood entries",
+      "reason": "MoodCalendar component has basic calendar but no click handler or detailed entry viewing functionality",
+      "evidence": [
+        "frontend/src/components/Calendar/MoodCalendar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Calendar displays each day with color representing the recorded mood",
+      "reason": "No color-coding logic or mood data integration visible in MoodCalendar component",
+      "evidence": [
+        "frontend/src/components/Calendar/MoodCalendar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Task count is correlated with mood data for analysis",
+      "reason": "No correlation analysis visible in backend or frontend. ProductivityDashboard mentioned but not in diff",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Users can view and edit their expense history",
+      "reason": "Only add expense functionality exists. No viewing or editing of expense history visible",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Progress toward goals is tracked and updated as expenses are logged",
+      "reason": "Goal setting exists but no automatic progress tracking or update logic visible in backend",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Data is updated in real-time as expenses are logged",
+      "reason": "No real-time update mechanism visible. QueryClient invalidation exists but not real-time",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Build mood-finance-task correlation engine that analyzes how mood affects spending and correlates task completion with mood and financial behavior",
+      "reason": "CorrelationChart shows placeholder scatter plot but no actual correlation calculation engine in backend or frontend",
+      "evidence": [
+        "frontend/src/components/Insights/CorrelationChart.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "System generates actionable suggestions based on mood, expense, and task data",
+      "reason": "SuggestionsList displays hardcoded suggestions with no generation logic based on actual user data",
+      "evidence": [
+        "frontend/src/components/Insights/SuggestionsList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Clicking on a date shows detailed information for that day",
+      "reason": "UnifiedCalendar has no click handler or detailed view implementation visible",
+      "evidence": [
+        "frontend/src/components/Calendar/UnifiedCalendar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Users receive timely reminders for daily activities",
+      "reason": "NotificationSettings UI exists but no actual reminder/notification delivery system visible",
+      "evidence": [
+        "frontend/src/components/Settings/NotificationSettings.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Notification preferences can be configured by the user",
+      "reason": "Switch components exist but no persistence or backend integration for preferences visible",
+      "evidence": [
+        "frontend/src/components/Settings/NotificationSettings.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "System tracks consecutive days of journaling, task logging, and expense tracking",
+      "reason": "useStreaks hook returns placeholder values with no actual tracking logic or backend integration",
+      "evidence": [
+        "frontend/src/hooks/useStreaks.ts"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Motivational messages are shown to encourage continued engagement",
+      "reason": "No motivational message system visible in the diff",
+      "evidence": []
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Achievement badges are awarded for milestones and displayed in user profile",
+      "reason": "BadgeDisplay shows hardcoded badges with no milestone detection or awarding logic",
+      "evidence": [
+        "frontend/src/components/Streaks/BadgeDisplay.tsx"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Users can create journal entries, log mood, and track expenses while offline",
+      "reason": "useOfflineSync monitors online status but no offline data storage implementation visible",
+      "evidence": [
+        "frontend/src/hooks/useOfflineSync.ts"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Data is stored locally when offline",
+      "reason": "No browser storage mechanisms (localStorage, IndexedDB) for offline data visible in diff",
+      "evidence": [
+        "frontend/src/hooks/useOfflineSync.ts"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "When connection is restored, local data syncs automatically to the backend",
+      "reason": "Online/offline handlers exist but no sync queue or automatic sync logic visible",
+      "evidence": [
+        "frontend/src/hooks/useOfflineSync.ts"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Sync conflicts are handled gracefully without data loss",
+      "reason": "No conflict resolution logic or strategy visible in the diff",
+      "evidence": []
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Landing page component (LandingPage) and routing logic for unauthenticated users",
+      "reason": "BuildRequest specifies authentication flow but does not request a separate landing page component",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Profile and Settings pages with dedicated routes",
+      "reason": "No profile or settings pages were explicitly requested in the requirements",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout/AppLayout.tsx"
+      ]
+    },
+    {
+      "description": "Expense sorting by amount using Motoko comparison function",
+      "reason": "No requirement specified sorting expenses by amount",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Mobile menu with Sheet component and hamburger navigation",
+      "reason": "Requirements explicitly state mobile native app development is a non-goal, though responsive design is reasonable",
+      "evidence": [
+        "frontend/src/components/Layout/AppLayout.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Calendar/MoodCalendar.tsx",
+    "frontend/src/components/Calendar/UnifiedCalendar.tsx",
+    "frontend/src/components/Insights/CorrelationChart.tsx",
+    "frontend/src/components/Insights/SuggestionsList.tsx",
+    "frontend/src/components/Journal/RichTextEditor.tsx",
+    "frontend/src/components/Journal/SentimentDisplay.tsx",
+    "frontend/src/components/Layout/AppLayout.tsx",
+    "frontend/src/components/Mood/MoodSelector.tsx",
+    "frontend/src/components/Mood/MoodTrendsChart.tsx",
+    "frontend/src/components/Settings/NotificationSettings.tsx",
+    "frontend/src/components/Streaks/BadgeDisplay.tsx",
+    "frontend/src/components/Streaks/StreakCounter.tsx",
+    "frontend/src/components/Sync/SyncStatusIndicator.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useOfflineSync.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useStreaks.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CalendarPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/FinancePage.tsx",
+    "frontend/src/pages/InsightsPage.tsx",
+    "frontend/src/pages/JournalPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/MoodPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/TasksPage.tsx",
+    "frontend/src/utils/sentimentAnalysis.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

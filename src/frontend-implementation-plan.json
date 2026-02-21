@@ -1,0 +1,595 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ReflectWise Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication UI for secure signup and login",
+      "acceptanceCriteria": [
+        "Users can create accounts and log in securely",
+        "User sessions persist across page refreshes",
+        "Authentication state is managed globally across the application"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/AuthContext.tsx",
+          "operation": "create",
+          "description": "Create authentication context using Internet Identity to manage user authentication state, provide login/logout methods, and persist sessions across page refreshes. Verify the core-infrastructure component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login button component that triggers Internet Identity authentication flow and updates the authentication context state."
+        },
+        {
+          "path": "frontend/src/components/Auth/LogoutButton.tsx",
+          "operation": "create",
+          "description": "Create logout button component that clears user session and updates authentication context state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the application with AuthContext provider to enable global authentication state management and conditionally render authenticated vs unauthenticated views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create daily journaling UI with rich-text editor supporting formatted entries per day",
+      "acceptanceCriteria": [
+        "Users can create one journal entry per day with rich-text formatting",
+        "Journal entries are stored with timestamp and associated with the authenticated user",
+        "Users can view and edit their past journal entries"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Journal/RichTextEditor.tsx",
+          "operation": "create",
+          "description": "Create rich-text editor component supporting formatting options (bold, italic, lists, headers) for journal entries. Use a lightweight JavaScript library compatible with React."
+        },
+        {
+          "path": "frontend/src/components/Journal/JournalEntryForm.tsx",
+          "operation": "create",
+          "description": "Create journal entry form component that embeds the RichTextEditor, includes date display, mood score input, and handles submission to backend addJournalEntry method."
+        },
+        {
+          "path": "frontend/src/components/Journal/JournalEntryView.tsx",
+          "operation": "create",
+          "description": "Create journal entry view component that displays a single journal entry with formatted content, date, and mood score, with edit capability."
+        },
+        {
+          "path": "frontend/src/pages/JournalPage.tsx",
+          "operation": "create",
+          "description": "Create journal page that displays JournalEntryForm for today's entry and lists past entries using JournalEntryView components, fetching data via getJournalEntryByDay backend method."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /journal pointing to JournalPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement client-side sentiment analysis for journal entries with keyword highlighting and sentiment summaries",
+      "acceptanceCriteria": [
+        "Journal entries are analyzed for emotional sentiment (positive, negative, neutral)",
+        "Detected emotions are tagged and displayed to the user",
+        "Keywords are highlighted within the journal entry text",
+        "A sentiment summary is generated for each entry"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/sentimentAnalysis.ts",
+          "operation": "create",
+          "description": "Create sentiment analysis utility using a client-side JavaScript NLP library (e.g., sentiment, natural, or compromise) to analyze text for emotional sentiment, detect keywords, and generate emotion tags. Must process entirely in the browser without external API calls."
+        },
+        {
+          "path": "frontend/src/components/Journal/SentimentDisplay.tsx",
+          "operation": "create",
+          "description": "Create sentiment display component that shows detected emotions, sentiment score, and keyword highlights for a journal entry."
+        },
+        {
+          "path": "frontend/src/components/Journal/JournalEntryView.tsx",
+          "operation": "modify",
+          "description": "Integrate SentimentDisplay component to show sentiment analysis results alongside journal entry content, processing text through sentimentAnalysis utility."
+        },
+        {
+          "path": "frontend/src/components/Journal/JournalEntryForm.tsx",
+          "operation": "modify",
+          "description": "Add real-time sentiment preview while user types in the rich-text editor, displaying sentiment summary using sentimentAnalysis utility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create end-of-day mood questionnaire UI that users can complete daily",
+      "acceptanceCriteria": [
+        "Users are prompted to complete a mood questionnaire at the end of each day",
+        "Mood responses are stored with date and user association",
+        "Questionnaire captures mood state on a defined scale or set of options"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Mood/MoodQuestionnaire.tsx",
+          "operation": "create",
+          "description": "Create mood questionnaire component with a scale-based mood selector (1-10 or emotion options) that submits mood score via addJournalEntry backend method."
+        },
+        {
+          "path": "frontend/src/pages/MoodPage.tsx",
+          "operation": "create",
+          "description": "Create mood page displaying the MoodQuestionnaire component and past mood entries, providing daily mood logging interface."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /mood pointing to MoodPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Generate weekly and monthly mood trend reports with visualizations showing sentiment drift",
+      "acceptanceCriteria": [
+        "Users can view mood trends aggregated by week and month",
+        "Reports display sentiment changes over time with clear visualizations",
+        "Historical mood data is accessible for comparison"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Mood/MoodTrendsChart.tsx",
+          "operation": "create",
+          "description": "Create mood trends chart component using a charting library (e.g., recharts, chart.js) to visualize mood data over time with line/bar charts showing weekly and monthly aggregations."
+        },
+        {
+          "path": "frontend/src/hooks/useMoodTrends.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches journal entries via getJournalEntryByDay, aggregates mood scores by week and month, and calculates sentiment drift statistics."
+        },
+        {
+          "path": "frontend/src/pages/MoodReportsPage.tsx",
+          "operation": "create",
+          "description": "Create mood reports page displaying MoodTrendsChart with toggle options for weekly vs monthly views and summary statistics."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /mood-reports pointing to MoodReportsPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create color-coded mood calendar view displaying moods for each day",
+      "acceptanceCriteria": [
+        "Calendar displays each day with color representing the recorded mood",
+        "Users can click on calendar dates to view detailed mood entries",
+        "Color scheme is consistent and intuitive for mood representation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Calendar/MoodCalendar.tsx",
+          "operation": "create",
+          "description": "Create mood calendar component displaying a monthly grid with each day color-coded by mood score (green for positive, yellow for neutral, red for negative). Support date navigation and click handlers to view entry details."
+        },
+        {
+          "path": "frontend/src/hooks/useMoodCalendarData.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches journal entries for a given month using getJournalEntryByDay and maps mood scores to calendar dates."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "create",
+          "description": "Create calendar page displaying MoodCalendar component with month navigation and detailed entry modal on date click."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /calendar pointing to CalendarPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement daily task achievement logging UI with category tags",
+      "acceptanceCriteria": [
+        "Users can add completed tasks for each day",
+        "Each task can be tagged with a category from predefined options",
+        "Tasks are stored with date and user association",
+        "Users can view their task history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Tasks/TaskLogForm.tsx",
+          "operation": "create",
+          "description": "Create task log form component with task title input and category selector (Work, Study, Self-care) that submits via addTask backend method."
+        },
+        {
+          "path": "frontend/src/components/Tasks/TaskList.tsx",
+          "operation": "create",
+          "description": "Create task list component displaying logged tasks grouped by date with category badges and completion status."
+        },
+        {
+          "path": "frontend/src/pages/TasksPage.tsx",
+          "operation": "create",
+          "description": "Create tasks page displaying TaskLogForm and TaskList components, providing daily task logging and history view."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /tasks pointing to TasksPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create productivity dashboard showing task analysis, streaks, and completion summaries",
+      "acceptanceCriteria": [
+        "Dashboard displays total task count and breakdown by category",
+        "Productivity streaks are calculated and displayed",
+        "Task count is correlated with mood data for analysis",
+        "Summary statistics provide insights into productivity patterns"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Productivity/ProductivityDashboard.tsx",
+          "operation": "create",
+          "description": "Create productivity dashboard component displaying task statistics, category breakdowns, streak counts, and correlation with mood data using charts and summary cards."
+        },
+        {
+          "path": "frontend/src/hooks/useProductivityStats.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches task and journal data, calculates productivity metrics, streak counts, and correlations between task completion and mood scores."
+        },
+        {
+          "path": "frontend/src/pages/ProductivityPage.tsx",
+          "operation": "create",
+          "description": "Create productivity page displaying ProductivityDashboard component with summary statistics and visualizations."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /productivity pointing to ProductivityPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build expense tracker UI with category-based logging",
+      "acceptanceCriteria": [
+        "Users can log daily expenses with amount and category selection",
+        "Expenses are stored with date, category, amount, and user association",
+        "Users can view and edit their expense history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Finance/ExpenseForm.tsx",
+          "operation": "create",
+          "description": "Create expense form component with amount input, category selector (Savings, Travel, Dining Out, Shopping, Miscellaneous), description field, and date picker that submits via addExpense backend method."
+        },
+        {
+          "path": "frontend/src/components/Finance/ExpenseList.tsx",
+          "operation": "create",
+          "description": "Create expense list component displaying logged expenses grouped by date with category badges and amount summaries."
+        },
+        {
+          "path": "frontend/src/pages/FinancePage.tsx",
+          "operation": "create",
+          "description": "Create finance page displaying ExpenseForm and ExpenseList components, providing expense logging and history view."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /finance pointing to FinancePage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement monthly goal setting UI per expense category with progress tracking",
+      "acceptanceCriteria": [
+        "Users can set monthly spending goals for each expense category",
+        "Goals are stored and associated with the user",
+        "Progress toward goals is tracked and updated as expenses are logged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Finance/GoalSettingForm.tsx",
+          "operation": "create",
+          "description": "Create goal setting form component allowing users to set monthly spending targets for each expense category, submitting via setGoal backend method."
+        },
+        {
+          "path": "frontend/src/components/Finance/GoalProgressCard.tsx",
+          "operation": "create",
+          "description": "Create goal progress card component displaying current spending vs goal for a category with progress bar and percentage completion."
+        },
+        {
+          "path": "frontend/src/pages/FinancePage.tsx",
+          "operation": "modify",
+          "description": "Add GoalSettingForm and GoalProgressCard components to finance page, displaying goals alongside expense logging."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create visual dashboards showing spending versus goals with charts",
+      "acceptanceCriteria": [
+        "Dashboard displays spending for each category compared to set goals",
+        "Visual charts and progress bars show goal achievement status",
+        "Data is updated in real-time as expenses are logged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Finance/SpendingDashboard.tsx",
+          "operation": "create",
+          "description": "Create spending dashboard component with charts comparing spending to goals per category using a charting library (e.g., recharts), displaying progress bars and visual indicators for goal status."
+        },
+        {
+          "path": "frontend/src/hooks/useSpendingData.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches expenses via getExpensesByCategory, aggregates spending by category, and calculates progress toward goals."
+        },
+        {
+          "path": "frontend/src/pages/SpendingDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create spending dashboard page displaying SpendingDashboard component with category-based spending visualizations and goal comparisons."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /spending-dashboard pointing to SpendingDashboardPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build mood-finance-task correlation UI analyzing patterns between mood, spending, and task completion",
+      "acceptanceCriteria": [
+        "System analyzes patterns between mood states and spending amounts",
+        "Correlations between task completion, mood, and expenses are calculated",
+        "Insights highlight emotion-finance-productivity patterns for the user",
+        "Data is presented in an understandable format with visualizations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/correlationAnalysis.ts",
+          "operation": "create",
+          "description": "Create correlation analysis utility that calculates statistical correlations between mood scores, expense amounts, and task counts using client-side data processing."
+        },
+        {
+          "path": "frontend/src/components/Insights/CorrelationChart.tsx",
+          "operation": "create",
+          "description": "Create correlation chart component displaying relationships between mood, spending, and productivity using scatter plots or correlation matrices."
+        },
+        {
+          "path": "frontend/src/hooks/useCorrelationData.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches journal, expense, and task data, then uses correlationAnalysis utility to compute pattern insights."
+        },
+        {
+          "path": "frontend/src/pages/InsightsPage.tsx",
+          "operation": "create",
+          "description": "Create insights page displaying CorrelationChart and pattern summaries showing how mood affects spending and task completion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /insights pointing to InsightsPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement smart suggestions UI providing personalized tips based on user patterns",
+      "acceptanceCriteria": [
+        "System generates actionable suggestions based on mood, expense, and task data",
+        "Suggestions are personalized and relevant to user patterns",
+        "Examples include spending reduction tips and productivity insights",
+        "Users can view current suggestions in a dedicated section"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/suggestionsEngine.ts",
+          "operation": "create",
+          "description": "Create suggestions engine utility that analyzes user patterns (mood-spending correlations, productivity streaks) and generates personalized actionable tips using rule-based logic."
+        },
+        {
+          "path": "frontend/src/components/Insights/SuggestionsList.tsx",
+          "operation": "create",
+          "description": "Create suggestions list component displaying personalized tips with action-oriented messaging and contextual icons."
+        },
+        {
+          "path": "frontend/src/hooks/useSuggestions.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches user data and uses suggestionsEngine utility to generate current suggestions based on recent patterns."
+        },
+        {
+          "path": "frontend/src/pages/InsightsPage.tsx",
+          "operation": "modify",
+          "description": "Add SuggestionsList component to insights page, displaying personalized recommendations alongside correlation charts."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Create unified calendar view displaying journaling entries, tasks, and mood entries",
+      "acceptanceCriteria": [
+        "Calendar displays all data types (journal, tasks, mood) for each day",
+        "Users can navigate between months and years",
+        "Clicking on a date shows detailed information for that day",
+        "Visual indicators differentiate between data types"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Calendar/UnifiedCalendar.tsx",
+          "operation": "create",
+          "description": "Create unified calendar component displaying monthly grid with visual indicators for journal entries, tasks, and mood entries on each day. Support date navigation and click handlers to show detailed day view."
+        },
+        {
+          "path": "frontend/src/components/Calendar/DayDetailModal.tsx",
+          "operation": "create",
+          "description": "Create day detail modal component showing all journal entries, tasks, and mood data for a selected date in a single organized view."
+        },
+        {
+          "path": "frontend/src/hooks/useUnifiedCalendarData.ts",
+          "operation": "create",
+          "description": "Create custom hook that fetches journal entries, tasks, and mood data for a given month, aggregating all data types by date for calendar display."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Replace MoodCalendar with UnifiedCalendar component, integrating DayDetailModal for comprehensive daily data display."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement notification system UI with reminders for journaling, expenses, and tasks",
+      "acceptanceCriteria": [
+        "Users receive timely reminders for daily activities",
+        "Notification preferences can be configured by the user",
+        "Reminders are non-intrusive and can be dismissed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Notifications/NotificationBanner.tsx",
+          "operation": "create",
+          "description": "Create notification banner component displaying reminders for journal entries, expense logging, and task completion using browser notification API with dismissal functionality."
+        },
+        {
+          "path": "frontend/src/components/Settings/NotificationSettings.tsx",
+          "operation": "create",
+          "description": "Create notification settings component allowing users to configure reminder times and enable/disable specific notification types."
+        },
+        {
+          "path": "frontend/src/hooks/useNotifications.ts",
+          "operation": "create",
+          "description": "Create custom hook that manages notification scheduling, checks user activity patterns, and triggers timely reminders based on configured preferences."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add NotificationBanner component to app layout so reminders display across all pages."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create settings page displaying NotificationSettings component for user preference configuration."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /settings pointing to SettingsPage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Create habit streak tracking UI with motivational messages and achievement badges",
+      "acceptanceCriteria": [
+        "System tracks consecutive days of journaling, task logging, and expense tracking",
+        "Streak counts are displayed to the user",
+        "Motivational messages are shown to encourage continued engagement",
+        "Achievement badges are awarded for milestones and displayed in user profile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Streaks/StreakCounter.tsx",
+          "operation": "create",
+          "description": "Create streak counter component displaying current streak counts for journaling, task logging, and expense tracking with visual indicators and motivational messages."
+        },
+        {
+          "path": "frontend/src/components/Streaks/BadgeDisplay.tsx",
+          "operation": "create",
+          "description": "Create badge display component showing earned achievement badges with milestone indicators (e.g., 7-day streak, 30-day streak, 100-day streak)."
+        },
+        {
+          "path": "frontend/src/hooks/useStreaks.ts",
+          "operation": "create",
+          "description": "Create custom hook that analyzes user activity data to calculate consecutive activity streaks and determine earned badges."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create profile page displaying StreakCounter and BadgeDisplay components along with user statistics and achievements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /profile pointing to ProfilePage and include navigation link in main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement offline mode UI allowing data entry without internet connection with automatic sync",
+      "acceptanceCriteria": [
+        "Users can create journal entries, log mood, and track expenses while offline",
+        "Data is stored locally when offline",
+        "When connection is restored, local data syncs automatically to the backend",
+        "Sync conflicts are handled gracefully without data loss"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/offlineStorage.ts",
+          "operation": "create",
+          "description": "Create offline storage utility using IndexedDB or localStorage to queue journal entries, mood logs, expenses, and tasks when offline, compatible with Internet Computer architecture."
+        },
+        {
+          "path": "frontend/src/hooks/useOfflineSync.ts",
+          "operation": "create",
+          "description": "Create custom hook that detects online/offline status, manages local data queue, and automatically syncs queued data to backend when connection is restored using the backend interface methods."
+        },
+        {
+          "path": "frontend/src/components/Sync/SyncStatusIndicator.tsx",
+          "operation": "create",
+          "description": "Create sync status indicator component displaying current online/offline status and pending sync queue count with visual feedback."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add SyncStatusIndicator component to app layout and integrate useOfflineSync hook to enable offline functionality across all data entry forms."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Design and implement cohesive wellness visual theme with calming aesthetics and warm earth tones",
+      "acceptanceCriteria": [
+        "Color palette uses warm, calming tones consistent with wellness themes",
+        "Typography is readable and promotes a sense of calm",
+        "Layout uses rounded corners and generous spacing",
+        "Visual theme is applied consistently across all pages and components",
+        "Design supports the emotional and reflective nature of the content"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with wellness color palette (sage green, soft terracotta, cream), define CSS custom properties for consistent theming, and set base typography with calming, readable fonts. Reference the generated wellness-icon image at frontend/public/assets/generated/wellness-icon.dim_256x256.png where appropriate."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with custom color palette (sage green, soft terracotta, cream), add rounded corner defaults, increase spacing scale, and define custom typography settings for wellness aesthetic."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create app layout component with consistent header, navigation, and footer using wellness theme colors, rounded corners, and generous whitespace. Reference the generated hero-background image at frontend/public/assets/generated/hero-background.dim_1920x600.png for visual branding where appropriate."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with AppLayout component to ensure consistent visual theme application across the entire application."
+        },
+        {
+          "path": "frontend/src/components/Mood/MoodIcons.tsx",
+          "operation": "create",
+          "description": "Create mood icons component set displaying 5 emotional states using the generated mood-icons image at frontend/public/assets/generated/mood-icons.dim_400x80.png for consistent mood representation across the application."
+        }
+      ]
+    }
+  ]
+}
